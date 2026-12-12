@@ -1,0 +1,142 @@
+# Experiment configuration for House Price Prediction.
+# Edit and re-run `make train` to reproduce or extend the study.
+title: House Price Prediction
+repo: House_Price_Prediction
+icon: 🏠
+tagline: Estimate the median house value of a California district from location, housing and income data.
+theme:
+  primary: '#0984e3'
+  secondary: '#74b9ff'
+  menu_icon: house
+task: regression
+seed: 42
+data:
+  path: dataset/housing.csv
+  name: California Housing (1990 U.S. Census)
+  url: https://github.com/ageron/handson-ml2/tree/master/datasets/housing
+  domain: real-estate valuation
+  population: California census block groups (1990 U.S. Census)
+target:
+  name: median_house_value
+  label: Median House Value
+imbalanced: false
+models:
+- dummy
+- ridge
+- random_forest
+- xgboost
+- lightgbm
+- catboost
+- stacking
+tuning:
+  n_trials: 12
+  cv_folds: 3
+  timeout_per_model: 900
+evaluation:
+  test_size: 0.2
+  cv_folds: 5
+  cv_repeats: 1
+  primary_metric: rmse
+  report_metrics:
+  - rmse
+  - mae
+  - mape
+  - r2
+  n_bootstrap: 1000
+explain:
+  n_background: 50
+  n_explain: 100
+fast:
+  models:
+  - dummy
+  - ridge
+  - lightgbm
+  n_trials: 2
+  max_rows: 600
+features:
+- name: longitude
+  label: Longitude
+  min: -124.35
+  max: -114.31
+  value: -118.49
+  step: 0.01
+  format: '%.2f'
+  dtype: numeric
+  widget: number
+- name: latitude
+  label: Latitude
+  min: 32.54
+  max: 41.95
+  value: 34.26
+  step: 0.01
+  format: '%.2f'
+  dtype: numeric
+  widget: number
+- name: housing_median_age
+  label: Housing Median Age (years)
+  min: 1
+  max: 52
+  value: 29
+  step: 1
+  dtype: numeric
+  widget: number
+- name: total_rooms
+  label: Total Rooms in District
+  min: 2
+  max: 39320
+  value: 2127
+  step: 1
+  dtype: numeric
+  widget: number
+- name: total_bedrooms
+  label: Total Bedrooms in District
+  min: 1
+  max: 6445
+  value: 435
+  step: 1
+  dtype: numeric
+  widget: number
+- name: population
+  label: District Population
+  min: 3
+  max: 35682
+  value: 1166
+  step: 1
+  dtype: numeric
+  widget: number
+- name: households
+  label: Households in District
+  min: 1
+  max: 6082
+  value: 409
+  step: 1
+  dtype: numeric
+  widget: number
+- name: median_income
+  label: Median Income (in $10,000s)
+  min: 0.4
+  max: 15.1
+  value: 3.5
+  step: 0.1
+  format: '%.1f'
+  dtype: numeric
+  widget: number
+- name: ocean_proximity
+  label: Ocean Proximity
+  options:
+  - NEAR BAY
+  - <1H OCEAN
+  - INLAND
+  - NEAR OCEAN
+  - ISLAND
+  index: 1
+  dtype: categorical
+  widget: select
+stacking_base:
+- ridge
+- xgboost
+- lightgbm
+- catboost
+app:
+  value_prefix: $
+  value_suffix: ''
