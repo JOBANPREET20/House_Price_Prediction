@@ -1,0 +1,7 @@
+model,comparison,t_statistic,p_value
+dummy,stacking vs dummy,-193.88649441538283,4.245061648931155e-09
+ridge,stacking vs ridge,-28.84196653624541,8.601600276888688e-06
+random_forest,stacking vs random_forest,-24.69430116883061,1.5959940559061646e-05
+xgboost,stacking vs xgboost,-4.176724090262774,0.013955165269466907
+lightgbm,stacking vs lightgbm,-6.5371795626354805,0.0028294612966447774
+catboost,stacking vs catboost,-10.189826843659858,0.0005225187324863323
